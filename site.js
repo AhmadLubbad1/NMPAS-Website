@@ -1,0 +1,8 @@
+'use strict';
+const lightbox=document.querySelector('#lightbox'),large=document.querySelector('#large-image');
+document.querySelectorAll('.image-link').forEach(a=>a.addEventListener('click',e=>{if(!lightbox.showModal)return;e.preventDefault();large.src=a.getAttribute('href');large.alt=a.querySelector('img').alt;document.querySelector('#caption').textContent=a.dataset.caption;lightbox.showModal();}));document.querySelector('#close-lightbox').onclick=()=>lightbox.close();lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close();});
+function active(btn,selector){document.querySelectorAll(selector).forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});}
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{active(b,'[data-theme]');const path='assets/'+b.dataset.theme;document.querySelector('#theme-preview').src=path;document.querySelector('#theme-preview').alt=b.textContent+' theme preview';document.querySelector('#theme-link').href=path;});
+const datasets=[{name:'Custom synthetic scenarios',accuracy:99.64,f1:99.64,recall:99.86},{name:'CICIDS2017 subset',accuracy:80.94,f1:80.34,recall:62.72},{name:'NSL-KDD filtered test',accuracy:77.62,f1:77.48,recall:62.13}];
+function draw(metric){document.querySelector('#bars').innerHTML=datasets.map(x=>`<div class="metric-row"><div class="metric-label"><span>${x.name}</span><span>${x[metric].toFixed(2)}%</span></div><div class="track"><div class="fill" style="width:${x[metric]}%"></div></div></div>`).join('');}
+document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{active(b,'[data-metric]');draw(b.dataset.metric);});draw('accuracy');

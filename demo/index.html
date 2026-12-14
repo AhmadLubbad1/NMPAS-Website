@@ -1,24 +1,107 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#102b36" name="theme-color"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><meta content="NMPAS" name="apple-mobile-web-app-title"/><meta content="NMPAS university network monitoring and machine-learning demonstration" name="description"/><link href="../assets/logo.png" rel="icon" sizes="192x192"/><title>NMPAS | Interactive showcase</title><link href="style.css" rel="stylesheet"/></head>
-<body data-theme="dark-glass" data-wallpaper="aurora"><aside><div class="brand"><span class="logo">⌘</span><div>NMPAS<small>NETWORK OBSERVATORY</small></div></div><div class="nav-label">WORKSPACE</div><nav aria-label="Workspace navigation" class="workspace-nav"><button aria-current="page" class="active" data-page="overview">◉   Overview</button><button data-page="alerts">△   Alert center <span id="navCount">0</span></button><button data-page="models">▥   Model laboratory</button><button data-page="data">⇧   Data sources</button><button data-page="live">⌁   Live Network</button></nav><details class="appearance" id="appearance"><summary aria-label="Appearance settings"><span aria-hidden="true">◐</span> Appearance <span aria-hidden="true" class="appearance-chevron">⌄</span></summary><div class="appearance-panel"><div class="appearance-title">Workspace appearance</div><label for="themePicker">Theme</label><select id="themePicker"><option value="classic">Classic</option><option value="glass">Glass</option><option selected="" value="dark-glass">Dark Glass</option></select><label for="wallpaperPicker">Glass backdrop</label><select id="wallpaperPicker"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option></select><label class="motion-setting"><input checked="" id="motionPicker" type="checkbox"/> Page animations</label></div></details><div class="aside-bottom"><span class="dot"></span> Browser-only demo<small>No laptop connection<br/>Precomputed model output</small><a href="../index.html" style="color:inherit;display:block;margin-top:12px">← Project website</a></div></aside>
-<main><div class="showcase-banner" role="note"><strong>SHOWCASE MODE</strong> · Precomputed ML predictions and illustrative ICMP samples. No live probes, file uploads or server connection. <a href="../index.html">Back to project site ↗</a></div><section aria-label="Project team" class="university-heading">
+<body data-theme="dark-glass" data-wallpaper="aurora"><aside><div class="brand"><span class="logo">⌘</span><div>NMPAS<small>NETWORK OBSERVATORY</small></div></div><div class="nav-label">WORKSPACE</div>
+<nav aria-label="Workspace navigation" class="workspace-nav"><button aria-current="page" class="active" data-page="overview">◉   Overview</button><button data-page="alerts">△   Alert center <span id="navCount">0</span></button><button data-page="models">▥   Model laboratory</button><button data-page="data">⇧   Data sources</button><button data-page="live">⌁   Live Network</button></nav><details class="appearance" id="appearance"><summary aria-label="Appearance settings"><span aria-hidden="true">◐</span> Appearance <span aria-hidden="true" class="appearance-chevron">⌄</span></summary><div class="appearance-panel"><div class="appearance-title">Workspace appearance</div><label for="themePicker">Theme</label><select id="themePicker"><option value="classic">Classic</option><option value="glass">Glass</option><option selected="" value="dark-glass">Dark Glass</option></select><label for="wallpaperPicker">Glass backdrop</label><select id="wallpaperPicker"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option></select><label class="motion-setting"><input checked="" id="motionPicker" type="checkbox"/> Page animations</label></div></details><div class="aside-bottom"><span class="dot"></span> Browser-only demo<small>Synthetic records<br/>Precomputed model output</small><a href="../index.html" style="color:inherit;display:block;margin-top:12px">← Project website</a></div></aside>
+
+<main><div class="showcase-banner" role="note"><strong>SHOWCASE MODE</strong> · Precomputed ML predictions and illustrative ICMP samples. No uploads or live checks. <a href="../index.html">Project website ↗</a></div>
+<section aria-label="Project team" class="university-heading">
 <img alt="NMPAS logo" class="university-logo" height="120" src="../assets/logo.png" style="object-fit:contain;max-height:76px" width="76"/>
-<div class="project-identity"><div class="university-name">ACADEMIC PROJECT · INTERACTIVE SHOWCASE</div><h2>Network Monitoring and Performance Analysis System</h2>
-<ul aria-label="Team members" class="team-names"><li>Hisham Mousa Alkathiri</li><li>Ahmad Saleem Lubbad</li><li>Yazeed Muter Alshammari</li><li>Abdullah Khaled Alshathry</li><li>Rakan Abdulaziz Almutairi</li></ul></div>
-</section><header><div><div class="eyebrow">NETWORK MONITORING &amp; PERFORMANCE ANALYSIS</div><h1 id="pageTitle">Network overview</h1></div><div class="header-actions"><label class="sr-only" for="dataset">Dataset</label><select id="dataset"><option value="custom">Synthetic performance metrics</option></select><label class="auto"><input id="autoRefresh" type="checkbox"/> Auto 5s</label><button class="secondary" id="refresh">↻ Refresh</button></div></header>
-<div aria-live="polite" class="connection-banner hidden" id="connectionBanner" role="status"></div><div class="install-tip hidden" id="installHelp"><strong>Install NMPAS:</strong> <span id="installText"></span><button aria-label="Dismiss install instructions" class="text-btn" id="dismissInstall" type="button">✕</button></div><div class="notice"><span id="sourceNotice">SIMULATION / UPLOADED DATA</span><p id="scopeNotice">Performance data uses seven scenario classes. Synthetic readings demonstrate the workflow; they are not measurements from a production network.</p></div><div aria-live="polite" id="message" role="status"></div>
-<section class="page" id="overview"><div class="section-head"><div><h2>Operational snapshot</h2><p id="historyCaption">No data loaded yet.</p></div><label>Device <select id="device"><option value="">All devices</option></select></label></div>
+<div class="project-identity"><div class="university-name">ACADEMIC PROJECT · INTERACTIVE SHOWCASE</div>
+<h2>Network Monitoring and Performance Analysis System</h2>
+<ul aria-label="Team members" class="team-names"><li>Hisham Mousa Alkathiri</li><li>Ahmad Saleem Lubbad</li><li>Yazeed Muter Alshammari</li><li>Abdullah Khaled Alshathry</li><li>Rakan Abdulaziz Almutairi</li></ul><p>Supervisor · Prof. Awais Mahmood</p></div>
+</section>
+<header><div><div class="eyebrow">NETWORK MONITORING &amp; PERFORMANCE ANALYSIS</div>
+<h1 id="pageTitle">Network overview</h1></div><div class="header-actions"><label for="device">Device</label> <select id="device"><option value="">All devices</option></select></div></header>
+<div class="notice"><span id="sourceNotice">SYNTHETIC DATA</span><p id="scopeNotice">The demo replays stored Random Forest predictions for seven simulated conditions. Select a record to see its measurements.</p></div><div aria-live="polite" id="message" role="status"></div>
+
+<section class="page" id="overview">
+<div class="section-head"><div>
+<h2>Operational snapshot</h2><p id="historyCaption">No data loaded yet.</p></div></div>
+
 <div class="kpis"><article><span id="kpi1Label">Mean latency</span><strong id="kpi1">—</strong><small id="kpi1Sub">ms · displayed records</small></article><article><span id="kpi2Label">Mean packet loss</span><strong id="kpi2">—</strong><small id="kpi2Sub">% · displayed records</small></article><article><span>Abnormal predictions</span><strong id="kpi3">0</strong><small id="kpi3Sub">of 0 displayed records</small></article><article><span id="kpi4Label">Latest device reachability</span><strong id="kpi4">—</strong><small id="kpi4Sub">latest reading per displayed device</small></article></div>
-<div class="charts"><article class="panel"><div class="panel-head"><div><h3 id="chart1Title">Latency &amp; response</h3><p id="chart1Sub">Round trip time in milliseconds</p></div><span class="tag">HISTORY</span></div><div class="chart" id="chart1"></div></article><article class="panel"><div class="panel-head"><div><h3 id="chart2Title">Bandwidth utilization</h3><p id="chart2Sub">Interface capacity used · %</p></div></div><div class="chart" id="chart2"></div></article><article class="panel"><div class="panel-head"><h3 id="chart3Title">Packet loss</h3></div><div class="chart compact" id="chart3"></div></article><article class="panel"><div class="panel-head"><h3 id="chart4Title">Jitter</h3></div><div class="chart compact" id="chart4"></div></article></div>
-<article class="panel"><div class="panel-head"><div><h3>Recent classifications</h3><p>Model output and observed evidence</p></div><button class="text-btn" data-go="alerts">View alert center →</button></div><div class="table-wrap" id="recent"></div></article></section>
-<section class="page hidden" id="alerts"><div class="section-head"><div><h2>Alert center</h2><p>Abnormal Random Forest predictions. Acknowledgement is saved locally.</p></div><label><input id="unack" type="checkbox"/> Unacknowledged only</label></div><div class="panel table-wrap" id="alertTable"></div><article class="panel explanation"><h3>How to read an alert</h3><p>Evidence lists metrics outside the 5th–95th percentile of the training normal baseline. It is contextual evidence, not a causal explanation or a per-record feature attribution. Confidence is the model's class probability estimate and is not calibrated certainty. An abnormal traffic prediction does not prove an attack.</p></article></section>
-<section class="page hidden" id="models"><div class="section-head"><div><h2>Held-out evaluation</h2><p id="split">Select a dataset to inspect its completed experiment.</p></div><span class="tag">REPRODUCIBLE · SEED 42</span></div><div class="mini-stats" id="evalCounts"></div><div class="panel table-wrap" id="modelTable"></div><div class="charts"><article class="panel"><div class="panel-head"><div><h3>Global feature importance</h3><p>Random Forest impurity importance · not local causality</p></div></div><div id="importance"></div></article><article class="panel"><div class="panel-head"><div><h3>Confusion matrix</h3><p>Random Forest · rows actual / columns predicted</p></div></div><div class="table-wrap" id="confusion"></div></article></div><article class="panel explanation"><h3>Model selection &amp; limits</h3><p id="selection"></p><p id="novelty"></p><p>These tests evaluate detection at sample arrival. They do not establish that the system predicts future outages or outperforms a production monitoring platform. Class balancing and dataset sampling affect the reported scores.</p></article></section>
-<section class="page hidden" id="data"><div class="section-head"><div><h2>Bring data into view</h2><p>Choose a benchmark above, then replay its records or upload a compatible CSV.</p></div></div><div class="charts"><article class="panel source-card"><span class="source-icon">↻</span><h3>Replay included dataset</h3><p id="demoDescription">Load independent simulated episodes covering all seven performance conditions. Each replay creates new history records.</p><button class="primary" id="demo">Replay prepared predictions</button></article><article class="panel source-card" id="uploadCard"><span class="source-icon">⇧</span><h3>Analyze your dataset</h3><p>CSV up to 25 MB and 20,000 rows. Inference uses the selected trained model. Training is run through the command line.</p><label class="upload">Choose CSV / TXT <input accept=".csv,.txt" id="upload" type="file"/></label><div id="filename"></div><button class="primary" disabled="" id="analyze">Analyze &amp; save</button></article></div><article class="panel explanation"><h3>Data contract</h3><p id="schema"></p><p>Original labels are retained for reference where present and are never passed to the model as features. Uploaded data is processed by the NMPAS server. Do not submit confidential data in exhibition mode.</p><a class="download" download="nmpas_history.csv" href="/api/export?dataset=custom" id="export">↓ Export latest history as CSV (up to 20,000 records)</a></article><article class="panel explanation" id="clearCard"><h3>Clear saved history</h3><p>Permanently delete all stored records and alerts across all three datasets, including acknowledgements. Original datasets, trained models and evaluation results are kept. Export any history you need before clearing.</p><button class="danger" id="clearHistory" type="button">Clear all stored records</button></article><article class="panel explanation"><h3>Sources &amp; experimental boundaries</h3><p>CICIDS2017: reproducible subset from Tuesday, Wednesday and Friday DDoS captures; Friday is held out. NSL-KDD: original train and test files, with cleaning and overlap removal logged in the evaluation. Performance: explicitly synthetic SNMP/ICMP-style scenarios.</p><p>No measured RTT, packet loss or device availability is inferred from the benchmark flow fields. See the included documentation and provenance manifests for retrieval sources, hashes and sample counts.</p></article></section>
-<section class="page hidden" id="live"><div class="section-head"><div><h2>Live Network — simulated preview</h2><p>Illustration of the original host-based ICMP monitoring workflow. These samples are synthetic.</p></div><div class="live-actions"><span class="live-status">● Simulated ICMP</span><button class="secondary hidden" id="refreshLive" type="button">↻ Run Ping Now</button></div></div>
+
+<div class="charts">
+<article class="panel">
+<div class="panel-head"><div>
+<h3 id="chart1Title">Latency &amp; response</h3><p id="chart1Sub">Round trip time in milliseconds</p></div><span class="tag">HISTORY</span></div><div class="chart" id="chart1"></div></article>
+<article class="panel">
+<div class="panel-head"><div>
+<h3 id="chart2Title">Bandwidth utilization</h3><p id="chart2Sub">Interface capacity used · %</p></div></div><div class="chart" id="chart2"></div></article>
+<article class="panel">
+<div class="panel-head">
+<h3 id="chart3Title">Packet loss</h3></div><div class="chart compact" id="chart3"></div></article>
+<article class="panel">
+<div class="panel-head">
+<h3 id="chart4Title">Jitter</h3></div><div class="chart compact" id="chart4"></div></article></div>
+
+<article class="panel">
+<div class="panel-head"><div>
+<h3>Recent classifications</h3><p>Model output and observed evidence</p></div><button class="text-btn" data-go="alerts">View alert center →</button></div><div class="table-wrap" id="recent"></div></article></section>
+
+<section class="page hidden" id="alerts">
+<div class="section-head"><div>
+<h2>Abnormal predictions</h2><p>Select Inspect to compare each reading with the normal training range.</p></div>
+<label for="condition">Prediction <select id="condition"><option value="">All abnormal classes</option></select></label></div>
+<p id="alertCount" aria-live="polite"></p>
+<div class="panel table-wrap" id="alertTable"></div>
+<article class="panel explanation">
+<h3>How to read an alert</h3><p>Evidence lists metrics outside the 5th–95th percentile of the training normal baseline. It is contextual evidence, not a causal explanation or a per-record feature attribution. Confidence is the model's class probability estimate and is not calibrated certainty. An abnormal traffic prediction does not prove an attack.</p></article></section>
+
+<section class="page hidden" id="models">
+<div class="section-head"><div>
+<h2>Held-out evaluation</h2><p id="split">Select a dataset to inspect its completed experiment.</p></div><span class="tag">REPRODUCIBLE · SEED 42</span></div><div class="mini-stats" id="evalCounts"></div>
+<div class="panel table-wrap" id="modelTable"></div>
+<div class="charts">
+<article class="panel">
+<div class="panel-head"><div>
+<h3>Global feature importance</h3><p>Random Forest impurity importance · not local causality</p></div></div><div id="importance"></div></article>
+<article class="panel">
+<div class="panel-head"><div>
+<h3>Confusion matrix</h3><p>Random Forest · rows actual / columns predicted</p></div></div><div class="table-wrap" id="confusion"></div></article></div>
+<article class="panel explanation">
+<h3>Model selection &amp; limits</h3><p id="selection"></p><p id="novelty"></p><p>These tests evaluate detection at sample arrival. They do not establish that the system predicts future outages or outperforms a production monitoring platform. Class balancing and dataset sampling affect the reported scores.</p></article></section>
+
+<section class="page hidden" id="data">
+<div class="section-head"><div>
+<h2>Demo dataset</h2><p>Each record contains a simulated reading and a stored Random Forest prediction.</p></div></div>
+
+<article class="panel source-card">
+<h3>Replay the simulation</h3><p>Return to all 168 samples across eight devices. This resets the filters without running the model or saving history.</p>
+<button class="primary" id="demo">Replay prepared predictions</button></article>
+
+<article class="panel explanation">
+<h3>What did the model use?</h3><p>Nine features describe round-trip time, packet loss, jitter, interface utilization, bytes per second, response time, reachability, throughput and packets per second.</p><p>Reference labels are kept separate from model inputs. The visitor demo reads bundled data locally. It accepts no file uploads.</p></article>
+<article class="panel explanation">
+<h3>Sources &amp; experimental boundaries</h3><p>CICIDS2017: reproducible subset from Tuesday, Wednesday and Friday DDoS captures; Friday is held out. NSL-KDD: original train and test files, with cleaning and overlap removal logged in the evaluation. Performance: explicitly synthetic SNMP/ICMP-style scenarios.</p><p>No measured RTT, packet loss or device availability is inferred from the benchmark flow fields. <a href="../index.html#results" class="text-btn">Compare held-out results ↗</a></p></article></section>
+
+<section class="page hidden" id="live">
+<div class="section-head"><div>
+<h2>Simulated ICMP checks</h2><p>Illustration of the original host-based ICMP monitoring workflow. These samples are synthetic.</p></div><div class="live-actions"><span class="live-status">● Simulated ICMP</span></div></div>
+
 <article class="panel live-info"><strong>How live monitoring works</strong><p>The original local application measures ICMP round trips to fixed public endpoints. This public showcase uses illustrative samples only; no packets are sent to these endpoints.</p><p id="serverUpdated">Loading demonstration samples…</p></article>
+
 <div class="kpis" id="liveKpis"><article><span>Cloudflare mean RTT</span><strong id="serverLatency">—</strong><small>Illustrative sample · ms</small></article><article><span>Cloudflare packet loss</span><strong id="serverLoss">—</strong><small>4 ICMP Echo requests · %</small></article><article><span>Cloudflare jitter estimate</span><strong id="serverJitter">—</strong><small>Variation between successful RTTs · ms</small></article><article><span>Google DNS status</span><strong id="serverBackup">—</strong><small>Second ICMP reference target</small></article></div>
-<div class="charts"><article class="panel"><div class="panel-head"><div><h3>Live round-trip latency</h3><p>Illustrative latency batches · milliseconds</p></div><span class="tag">SIMULATED ICMP</span></div><div class="chart" id="liveChart"><div class="empty">Waiting for live ICMP readings…</div></div><div class="live-legend"><span>● Cloudflare (1.1.1.1)</span><span>● Google (8.8.8.8)</span></div></article><article class="panel"><div class="panel-head"><div><h3>Public reference endpoints</h3><p>These are internet Ping targets, not home-router interfaces.</p></div></div><div class="live-targets" id="serverTargets"><div class="empty">Waiting for live ICMP readings…</div></div></article></div>
-<article class="panel live-client"><div class="panel-head"><div><h3>My Connection — phone or browser</h3><p>Explore an example browser response-time result.</p></div><span class="tag">EXAMPLE RESULT</span></div><div class="live-client-body"><p>The original application measures HTTPS round-trip response time to its own server. This button displays a clearly labeled example, without sending a network request.</p><button class="primary" id="testMyConnection" type="button">Show example connection result</button><div aria-live="polite" id="myConnectionResult" role="status">No example displayed yet.</div></div></article>
-<article class="panel explanation"><h3>Measurement boundaries</h3><p><b>This showcase:</b> simulated ICMP samples and example browser timing; no active monitoring.</p><p><b>Original application:</b> host ICMP and browser-to-server response timing. SNMP polling and live ML classification are not implemented.</p></article></section>
-<footer>NMPAS / Academic showcase <span>Browser-only demonstration · <a href="../index.html" style="color:inherit">Project website</a></span></footer></main><script src="fixtures.js"></script><script src="app.js"></script></body></html>
+
+<div class="charts">
+<article class="panel">
+<div class="panel-head"><div>
+<h3>Round-trip latency</h3><p>Illustrative latency batches · milliseconds</p></div><span class="tag">SIMULATED ICMP</span></div><div class="chart" id="liveChart"><div class="empty">Loading samples…</div></div><div class="live-legend"><span>● Cloudflare (1.1.1.1)</span><span>● Google (8.8.8.8)</span></div></article>
+<article class="panel">
+<div class="panel-head"><div>
+<h3>Public reference endpoints</h3><p>These are internet Ping targets, not home-router interfaces.</p></div></div><div class="live-targets" id="serverTargets"><div class="empty">Loading samples…</div></div></article></div>
+
+<article class="panel live-client">
+<div class="panel-head"><div>
+<h3>My Connection — phone or browser</h3><p>Explore an example browser response-time result.</p></div><span class="tag">EXAMPLE RESULT</span></div><div class="live-client-body"><p>In the original exhibit, Tailscale Funnel routed HTTPS requests from the visitor’s browser to the project server. The browser timed the responses. This button displays a clearly labeled example, without sending a network request.</p><button class="primary" id="testMyConnection" type="button">Show example connection result</button><div aria-live="polite" id="myConnectionResult" role="status">No example displayed yet.</div></div></article>
+
+<article class="panel explanation">
+<h3>Measurement boundaries</h3><p><b>This showcase:</b> simulated ICMP samples and example browser timing; no active monitoring.</p><p><b>Original application:</b> host ICMP and browser-to-server response timing. SNMP polling and live ML classification are not implemented.</p></article></section>
+
+<footer>NMPAS / Academic showcase <span>Browser-only demonstration · <a href="../index.html" style="color:inherit">Project website</a></span></footer></main>
+<dialog id="recordDialog" aria-labelledby="recordTitle">
+  <form method="dialog"><button aria-label="Close record" autofocus>×</button></form>
+  <div id="recordInfo"></div>
+  <form method="dialog"><button class="primary">Close details</button></form>
+</dialog>
+<script src="fixtures.js"></script><script src="app.js"></script></body></html>

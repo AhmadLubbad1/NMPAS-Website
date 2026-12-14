@@ -294,3 +294,48 @@ body[data-theme="dark-glass"] #nmp-pingy .np-answer p{color:#103449}
 }
 
 .showcase-banner{padding:13px 16px;margin-bottom:16px;border:1px solid #61c7d3;border-radius:12px;background:#133b4c;color:#e7fcff;font-size:13px;line-height:1.6}.showcase-banner a{color:#a2f4ff;white-space:nowrap;margin-left:8px}.showcase-banner strong{letter-spacing:.08em}.exhibition-mode #alertTable .ack{display:none!important}
+
+/* Read-only record inspector */
+#alertCount{margin:0 0 12px}
+.inspect{background:transparent;color:var(--teal);border:1px solid currentColor;border-radius:7px;padding:6px 9px;font-weight:650;font-size:12px}
+[data-theme="dark-glass"] .inspect{color:#86f5e9}
+.inspect:hover{background:#55e7dd24}
+#recordDialog{box-sizing:border-box;width:min(540px,94vw);max-height:90vh;max-height:90dvh;background:#f6fcfd;color:#123244;border:1px solid #b1ced2;border-radius:20px;padding:24px;box-shadow:0 24px 96px #020b22a1}
+#recordDialog::backdrop{background:#030b1ecc;backdrop-filter:blur(6px)}
+#recordDialog form:first-child button{float:right;border:1px solid #68899670;border-radius:50%;background:transparent;color:inherit;width:34px;height:34px;font-size:20px}
+#recordDialog p,#recordDialog small{color:#365560;font-size:13px}
+#recordInfo>small{font:600 11px/1.45 ui-monospace,monospace;display:block;margin-right:35px}
+#recordTitle{margin:13px 0 7px;font-size:24px;color:inherit}
+#recordDialog .primary{margin-top:15px}
+.readings{margin:15px 0}
+.measure{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-top:1px solid #7b98a440;font-variant-numeric:tabular-nums}
+#recordDialog .measure small{text-align:right;grid-column:1/-1;font-weight:650;color:#97501a}
+body[data-theme="dark-glass"] #recordDialog{color:#eefffd;background:#102437;border-color:#396174}
+body[data-theme="dark-glass"] #recordDialog :is(p,small){color:#b5ccdf}
+body[data-theme="dark-glass"] #recordDialog .measure small{color:#ffbd84}
+body:has(#recordDialog[open]){overflow:hidden}
+@media(max-width:700px){
+ #recordDialog{font-size:13px;padding:16px}
+ #alerts .section-head label,#alerts select{width:100%;max-width:100%}
+ .header-actions label{align-self:center}
+ #alerts .section-head{align-items:flex-start;flex-direction:column}
+ .showcase-banner a{margin-left:0;display:block}
+ .showcase-banner{font-size:12px}
+}
+@media(max-width:700px){
+  main{display:flex;flex-direction:column}
+  main>*{min-width:0;max-width:100%}
+  .university-heading{order:1;margin-top:22px}
+  main footer{order:2}
+  #alerts .section-head label{display:grid;gap:6px}
+  #nmp-pingy .np-click{transform:scale(.72);transform-origin:bottom right}
+  #recent table,#alertTable table{min-width:0;width:100%}
+  #recent thead,#alertTable thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+  #recent tr,#alertTable tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;gap:8px;border-bottom:1px solid #8ba8b755}
+  #recent td,#alertTable td{padding:0;white-space:normal;border:0;max-width:none;min-width:0;word-break:normal}
+  #recent td:first-child,#alertTable td:first-child,#recent td:last-child,#alertTable td:last-child{grid-column:1/-1}
+  #recent td small,#alertTable td small{display:inline-block;margin-left:6px}
+  #recent .badge,#alertTable .badge{white-space:normal}
+  #alertTable td:last-child,#recent td:last-child{font-size:11px;line-height:1.55}
+  #alertTable td:nth-child(3):before,#recent td:nth-child(3):before{content:'Confidence';font-size:10px;display:block}
+}
